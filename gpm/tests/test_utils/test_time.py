@@ -171,14 +171,14 @@ def test_subset_by_time_slice():
 
 def test_is_nat():
     """Test is_nat."""
-    assert is_nat(np.datetime64("NaT"))
+    assert is_nat(np.datetime64("NaT", "ns"))
     assert not is_nat(np.datetime64("2020-01-01"))
 
 
 def test_has_nat():
     """Test has_nat."""
     time = datetime.datetime(2020, 12, 31, 12, 0, 0)
-    nat = np.datetime64("NaT")
+    nat = np.datetime64("NaT", "ns")
 
     assert has_nat(np.array([time, nat]))
     assert not has_nat(np.array([time, time]))

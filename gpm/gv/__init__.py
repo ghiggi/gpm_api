@@ -25,15 +25,15 @@
 
 # -----------------------------------------------------------------------------.
 """This directory contains utility for SR/GR validation."""
-import gpm.gv.xradar  # noqa (import xradar_dev accessor)
+import gpm.gv.xradar  # (import xradar_dev accessor)  # noqa: F401
 from gpm.gv.plots import (
+    calibration_summary,
     compare_maps,
+    reflectivity_distribution,
     reflectivity_scatterplot,
     reflectivity_scatterplots,
-    reflectivity_distribution,
-    calibration_summary,
 )
-from gpm.gv.routines import volume_matching, retrieve_ds_sr
+from gpm.gv.routines import retrieve_ds_sr, volume_matching
 
 __all__ = [
     "calibration_summary",

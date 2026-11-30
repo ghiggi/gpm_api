@@ -63,6 +63,7 @@ dynamic = ["version"]
 
 [project.optional-dependencies]
 dev = ["pre-commit", "loghub",
+       "geopandas>=1.2.0",  # pandas 3.1 compatibility
        "black[jupyter]", "blackdoc", "codespell", "ruff",
        "pytest", "pytest-cov", "pytest-mock", "pytest-check", "pytest-sugar",
        "pytest-watcher", "deepdiff",
@@ -98,6 +99,7 @@ markers = [
 ]
 filterwarnings = [
     "ignore::gpm.utils.warnings.GPMDownloadWarning",
+    "ignore::gpm.utils.warnings.GPM_Warning",
     "ignore::cartopy.io.DownloadWarning",
 ]
 log_cli_level = "info"

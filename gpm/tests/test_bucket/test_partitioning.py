@@ -25,6 +25,7 @@
 
 # -----------------------------------------------------------------------------.
 """This module tests the Spatial Partitioning classes."""
+
 import os
 
 import dask.dataframe as dd
@@ -35,6 +36,7 @@ import pyarrow as pa
 import pytest
 import xarray as xr
 
+from gpm.bucket.dataframe import pl_cut
 from gpm.bucket.partitioning import (
     LonLatPartitioning,
     TilePartitioning,
@@ -65,6 +67,17 @@ def test_get_array_combinations():
     x_out, y_out = get_array_combinations(x, y)
     np.testing.assert_allclose(x_out, [1, 2, 3, 1, 2, 3])
     np.testing.assert_allclose(y_out, [4, 4, 4, 5, 5, 5])
+
+
+@pytest.mark.parametrize("right", [True, False])
+@pytest.mark.parametrize("include_lowest", [True, False])
+@pytest.mark.filterwarnings("error::DeprecationWarning")
+def test_pl_cut_matches_pandas_at_boundaries(right, include_lowest):
+    values = [-np.inf, -1.0, 0.0, 1.0, 2.0, 4.0, 5.0, np.inf, np.nan, None]
+    bounds = [0, 2, 4]
+    expected = pd.cut(pd.Series(values), bins=bounds, labels=False, include_lowest=include_lowest, right=right)
+    actual = pl_cut(pl.Series(values), bounds, include_lowest=include_lowest, right=right)
+    np.testing.assert_array_equal(actual.to_numpy(), expected.to_numpy())
 
 
 class TestQueryIndices:

@@ -41,7 +41,7 @@ def test_download_pps(tmp_path):
         / "01"
         / "3B-HHR.MS.MRG.3IMERG.20170101-S200000-E202959.1200.V07B.HDF5"
     )
-    assert corrupted == []
+    assert corrupted is None, "PPS download did not complete successfully; see the captured download output."
     assert filepath.is_file()
     assert filepath.stat().st_size > 0
     with xr.open_dataset(filepath, engine="netcdf4", group="Grid") as ds:

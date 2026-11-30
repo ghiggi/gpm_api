@@ -422,7 +422,7 @@ def retrieve_snRatio(ds, echo_variable="echoPower", noise_variable="noisePower")
     return snRatio
 
 
-def resample_hs_to_fs(ds_hs, smooth=True, except_vars=["echoCount", "sampling_type"]):
+def resample_hs_to_fs(ds_hs, smooth=True, except_vars=("echoCount", "sampling_type")):
     """Resample HS using LUT.
 
     This function takes care of updating the bin variables and `startBinRange``,

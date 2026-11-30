@@ -8,6 +8,7 @@ dependencies:
   - distributed
   - donfig
   - earthaccess>=0.17.0
+  - geopandas>=1.2.0
   - h5py
   - h5netcdf
   - jupyter

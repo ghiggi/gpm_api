@@ -405,7 +405,7 @@ def convert_s_to_ku_band(ds_gr, bright_band_height, z_variable="DBZH"):
     return da_ku
 
 
-def add_radar_distances(ax, ds_gr, distances=[15_000, 100_000, 150_000], **plot_kwargs):
+def add_radar_distances(ax, ds_gr, distances=(15_000, 100_000, 150_000), **plot_kwargs):
     """Add circles at specific radar distances."""
     if np.isscalar(distances):
         distances = [distances]
@@ -423,7 +423,7 @@ def add_radar_distances(ax, ds_gr, distances=[15_000, 100_000, 150_000], **plot_
         )
 
 
-def add_radar_info(ax, ds_gr, radar_size, distances=[15_000, 100_000, 150_000], **plot_kwargs):
+def add_radar_info(ax, ds_gr, radar_size, distances=(15_000, 100_000, 150_000), **plot_kwargs):
     """Add radar information (location, distance circles)."""
     # - Add radar location
     ax.scatter(0, 0, c="black", marker="X", s=radar_size)

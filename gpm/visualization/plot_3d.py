@@ -111,8 +111,8 @@ class OpacitySlider:
 def add_3d_isosurfaces(
     vol,
     pl,
-    isovalues=[30, 40, 50],
-    opacities=[0.3, 0.5, 1],
+    isovalues=(30, 40, 50),
+    opacities=(0.3, 0.5, 1),
     method="contour",
     style="surface",
     add_sliders=False,

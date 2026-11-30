@@ -306,7 +306,7 @@ def test_daily_batches_download_before_searching_the_next_day(cloud, tmp_path):
                 force_download=True,
                 verbose=False,
             )
-            == []
+            is None
         )
     assert events == [
         ("search", datetime.date(2020, 7, 4)),
@@ -379,12 +379,12 @@ def test_archive_download_skip_and_force(cloud, tmp_path, mocker):
             "bounding_box": bbox,
             "verbose": False,
         }
-        assert dl.download_archive(**kwargs) == []
+        assert dl.download_archive(**kwargs) is None
         target = Path(dl.get_filepath_from_filename(FILENAME, "LOCAL", "RS"))
         assert target.is_file()
         with xr.open_dataset(target) as ds:
             assert ds.attrs["downloaded"] == "yes"
-        assert dl.download_archive(**kwargs) == []
+        assert dl.download_archive(**kwargs) is None
         assert cloud[2].call_count == 1
         dl.download_archive(**kwargs, force_download=True)
         assert cloud[2].call_count == 2
@@ -410,7 +410,7 @@ def test_bounding_box_download_checks_full_local_time_range(cloud, tmp_path):
                 bounding_box=(-10, 40, 10, 50),
                 verbose=False,
             )
-            == []
+            is None
         )
         with xr.open_dataset(existing) as ds:
             assert ds.attrs["downloaded"] == "yes"
@@ -457,7 +457,7 @@ def test_archive_corruption_retry_stays_on_earthdata(cloud, tmp_path, mocker):
                 n_threads=2,
                 progress_bar=False,
             )
-            == []
+            is None
         )
         assert len(calls) == 2
         assert cloud[1].call_count == 2  # Initial daily discovery only; the retry uses URLs.
@@ -524,6 +524,6 @@ def test_date_wrappers_forward_cloud_options(cloud, tmp_path, function, date_arg
                 verbose=False,
                 bounding_box=(-10, 40, 10, 50),
             )
-            == []
+            is None
         )
     assert cloud[1].call_args.kwargs["bounding_box"] == (-10, 40, 10, 50)

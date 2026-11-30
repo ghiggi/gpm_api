@@ -1148,7 +1148,7 @@ def download_archive(
             for version in versions
         ]
         l_corrupted = flatten_list(l_corrupted)
-        if len(l_corrupted) == 0:
+        if len(l_corrupted) > 0:
             return l_corrupted
     return None
 

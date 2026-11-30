@@ -25,6 +25,7 @@
 
 # -----------------------------------------------------------------------------.
 """This module implements manipulation wrappers for multiple DataFrame classes."""
+
 import dask.dataframe as dd
 import numpy as np
 import pandas as pd
@@ -38,12 +39,15 @@ def pl_cut(values, bounds, include_lowest=True, right=True):
     It returns integer indicators of the bins. Values outside bounds are set to np.nan.
     """
     labels = np.arange(-1, len(bounds)).astype(str)  # first label (-1) for out of bounds
-    indices = values.cut(
-        breaks=bounds,
-        labels=labels,
-        left_closed=not right,  # left_closed=False equivalent of pandas right=True
-        include_breaks=False,
-    )
+    if hasattr(values, "bin_intervals"):
+        indices = values.bin_intervals(bounds, labels=labels, right_closed=right)
+    else:  # Polars 1.x
+        indices = values.cut(
+            breaks=bounds,
+            labels=labels,
+            left_closed=not right,  # left_closed=False equivalent of pandas right=True
+            include_breaks=False,
+        )
     indices = indices.cast(str).cast(float)  # NaN are represented as null
     # Include values of first bins (include_lowest=True of pd.cut)
     if include_lowest:
@@ -64,6 +68,8 @@ def check_valid_dataframe(df):
 
 
 def df_is_column_in(df, column):
+    if isinstance(df, pl.LazyFrame):
+        return column in df.collect_schema()
     if isinstance(df, pa.Table):
         return column in df.column_names
     return column in df
