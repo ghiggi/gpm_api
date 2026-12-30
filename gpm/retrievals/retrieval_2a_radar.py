@@ -460,7 +460,7 @@ def retrieve_flagHydroClass(ds, reflectivity="zFactorFinal", bb_ratio=None, prec
         da_class,
     )
     da_class = xr.where(
-        da_above_ml_mask & precip_type == 2,
+        da_above_ml_mask & (precip_type == 2),
         3,  # hail
         da_class,
     )
@@ -558,34 +558,34 @@ def retrieve_s_band_cao2013(ds, reflectivity="zFactorFinal", bb_ratio=None, prec
     # Assign coefficients to 3D array
     # - Above melting layer
     da_coeff = xr.where(
-        da_above_ml_mask & precip_type == 1,
+        da_above_ml_mask & (precip_type == 1),
         a_s[:, 10],
         da_coeff,
     )
     da_coeff = xr.where(
-        da_above_ml_mask & precip_type == 2,
+        da_above_ml_mask & (precip_type == 2),
         a_h[:, 10],
         da_coeff,
     )
     # - Below melting layer
     da_coeff = xr.where(
-        da_below_ml_mask & precip_type == 1,
+        da_below_ml_mask & (precip_type == 1),
         a_s[:, 0],
         da_coeff,
     )
     da_coeff = xr.where(
-        da_below_ml_mask & precip_type == 2,
+        da_below_ml_mask & (precip_type == 2),
         a_h[:, 0],
         da_coeff,
     )
     # - Inside the melting layer
     da_coeff = xr.where(
-        da_ml_mask & precip_type == 1,
+        da_ml_mask & (precip_type == 1),
         xr.DataArray(a_s[:, ind], dims=["degree", *ind.dims]),
         da_coeff,
     )
     da_coeff = xr.where(
-        da_ml_mask & precip_type == 2,
+        da_ml_mask & (precip_type == 2),
         xr.DataArray(a_h[:, ind], dims=["degree", *ind.dims]),
         da_coeff,
     )
